@@ -15,7 +15,7 @@ button{font:inherit;cursor:pointer}.btn{background:#5a1578;color:#fff;border:0;b
 .fb.r{animation:pop .35s ease-out}.hud{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#fff;border-radius:10px;padding:6px 12px;margin:8px 0;font-size:16px;font-weight:700;color:#5a1578}
 .mile{background:#fff3c4;border:2px solid #e0b000;border-radius:10px;padding:8px 12px;margin:8px 0;font-weight:700;animation:pop .4s ease-out}.cf{position:fixed;top:0;font-size:26px;pointer-events:none;animation:fall 2.2s ease-in forwards;z-index:9}
 .stars{font-size:44px;letter-spacing:6px;color:#e0b000;text-align:center}.snd{background:none;border:0;font-size:22px;padding:0}
-.warn{color:#b33;font-weight:700}.btn[disabled]{opacity:.35;cursor:not-allowed}</style><script src="ess1.js"></script><script src="img1.js"></script></head><body><main id="app"></main>
+.warn{color:#b33;font-weight:700}.btn[disabled]{opacity:.35;cursor:not-allowed}.qfig{display:block;max-width:100%;height:auto;margin:10px auto;border-radius:8px;border:1px solid #e3e8ef}</style><script src="ess1.js"></script><script src="img1.js"></script></head><body><main id="app"></main>
 <script src="q1.js"></script>
 <script src="q2.js"></script>
 <script src="q3.js"></script>
@@ -28,6 +28,8 @@ button{font:inherit;cursor:pointer}.btn{background:#5a1578;color:#fff;border:0;b
 <script src="q10.js"></script>
 <script src="q11.js"></script>
 <script src="q12.js"></script>
+<script src="img3b.js"></script>
+<script src="q13.js"></script>
 <script>
 var AR="٠١٢٣٤٥٦٧٨٩",LET=["أ","ب","ج","د"];
 function ar(n){return String(n).replace(/[0-9]/g,function(c){return AR[c]})}
@@ -61,7 +63,7 @@ function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function rich(s){return esc(s)}
 function sel(id,list,val){return '<select id="'+id+'">'+list.map(function(x){return '<option value="'+x[0]+'"'+(x[0]==val?' selected':'')+'>'+x[1]+'</option>'}).join("")+'</select>'}
 function selc(id,list,val){var t=find(TYPES,S.t)[2],s=find(SOURCES,S.s)[2];return '<select id="'+id+'">'+list.map(function(x){var c=BANK.filter(function(q){return (S.ch==0||q.ch==S.ch)&&(id=="t"?x[2](q)&&s(q):t(q)&&x[2](q))}).length;return '<option value="'+x[0]+'"'+(x[0]==val?' selected':'')+'>'+x[1]+' ('+ar(c)+')'+'</option>'}).join("")+'</select>'}
-var NOTE='<div class="note">نص أسئلة السنين الفاتتة من موقع thanawiya-archive.com، والإجابات والشرح من حل نور مش المفتاح الرسمي للوزارة. لو فيه إجابة شكيت فيها راجع الكتاب. أي سؤال عليه علامة ⚠️ محتاج يتراجع مع المدرس، وتقدر تجيبهم كلهم من اختيار "المعلمة للمراجعة فقط".</div>';
+var NOTE='<div class="note">نص أسئلة السنين والنماذج الاسترشادية من موقع thanawiya-archive.com، والإجابات والشرح من حل نور مش المفتاح الرسمي للوزارة. لو فيه إجابة شكيت فيها راجع الكتاب. أي سؤال عليه علامة ⚠️ محتاج يتراجع مع المدرس، وتقدر تجيبهم كلهم من اختيار "المعلمة للمراجعة فقط".</div>';
 function home(){S.qs=null;var av=pool().length;
  var h='<h1>من سيربح الكيمياء</h1><p>'+ar(BANK.length)+' سؤال. كيمياء الثالث الثانوي، كل الأبواب. اختار وابدأ. أي إجابة غلط هتشوف تصويبها وسببها.</p>'+
  '<label>الباب'+sel("ch",CHAPS,S.ch)+'</label><label>نوع الأسئلة'+selc("t",TYPES,S.t)+'</label><label>مصدر الأسئلة'+selc("s",SOURCES,S.s)+'</label><label>مراجعة الإجابات'+sel("r",REVS,S.r)+'</label><label>عدد الأسئلة'+sel("n",COUNTS.map(function(c){return [c,c==999?"كلها":ar(c)]}),S.n)+'</label>'+
@@ -72,7 +74,7 @@ function home(){S.qs=null;var av=pool().length;
 function start(qs){S.qs=qs;S.i=0;S.pick=null;S.wrong=[];S.score=0;S.streak=0;S.best=0;S.pts=0;S.msg="";S.mile="";show()}
 function optTxt(q,k){return q.kind=="tf"?q.opts[k]:"("+LET[k]+") "+q.opts[k]}
 function show(){if(S.i>=S.qs.length)return result();var q=S.qs[S.i],d=S.pick!==null,ok=S.pick===q.ans;
- var h='<p class="src">سؤال '+ar(S.i+1)+' من '+ar(S.qs.length)+' | '+esc(q.src)+' | '+(["","الباب الأول","الباب الثاني","الباب الثالث","الباب الرابع","الباب الخامس"][q.ch])+'</p>'+(q.flag?'<div class="flag">⚠️ راجعها مع المدرس: '+FLAGWHY[q.flag]+'</div>':'')+'<div class="hud"><span>الدرجات: '+ar(S.pts)+'</span><span>🔥 ورا بعض: '+ar(S.streak)+'</span><button class="snd" id="sn" title="الصوت">'+(MUTE?"🔇":"🔊")+'</button></div><div class="bar"><div style="width:'+(S.i/S.qs.length*100)+'%"></div></div><p class="stem">'+rich(q.stem)+'</p>';
+ var h='<p class="src">سؤال '+ar(S.i+1)+' من '+ar(S.qs.length)+' | '+esc(q.src)+' | '+(["","الباب الأول","الباب الثاني","الباب الثالث","الباب الرابع","الباب الخامس"][q.ch])+'</p>'+(q.flag?'<div class="flag">⚠️ راجعها مع المدرس: '+FLAGWHY[q.flag]+'</div>':'')+'<div class="hud"><span>الدرجات: '+ar(S.pts)+'</span><span>🔥 ورا بعض: '+ar(S.streak)+'</span><button class="snd" id="sn" title="الصوت">'+(MUTE?"🔇":"🔊")+'</button></div><div class="bar"><div style="width:'+(S.i/S.qs.length*100)+'%"></div></div><p class="stem">'+rich(q.stem)+'</p>'+(q.img&&window.IMGS&&IMGS[q.img]?'<img class="qfig" src="'+IMGS[q.img]+'" alt="شكل السؤال">':'');
  q.opts.forEach(function(o,k){var c="opt"+(d?(k==q.ans?" r":k==S.pick?" w":" d"):"");h+='<button class="'+c+'" data-k="'+k+'"><span class="l">'+(q.kind=="tf"?(k==0?"✓":"✗"):LET[k])+'</span><span>'+rich(o)+'</span></button>'});
  if(d){h+='<div class="fb '+(ok?"r":"w")+'"><strong>'+(ok?S.msg+" +١٠ درجات":"إجابة غلط. "+S.msg)+'</strong>'+(S.mile?'<div class="mile">'+S.mile+'</div>':"")+''+(ok?"":'<p><b>اختيارك:</b> '+rich(optTxt(q,S.pick))+'</p><p><b>التصويب:</b> '+rich(optTxt(q,q.ans))+'</p>')+(q.why?'<p><b>'+(ok?"الشرح":"السبب")+':</b> '+rich(q.why)+'</p>':"")+'</div><button class="btn" id="nx">'+(S.i+1>=S.qs.length?"شوف النتيجة":"السؤال اللي بعده")+'</button>'}
  document.getElementById("app").innerHTML=h;window.scrollTo(0,0);document.getElementById("sn").onclick=function(){MUTE=!MUTE;try{localStorage.setItem("qmute",MUTE?"1":"0")}catch(e){}this.textContent=MUTE?"🔇":"🔊"};
