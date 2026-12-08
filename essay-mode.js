@@ -1,0 +1,79 @@
+/* وضع الأسئلة المقالية والرسومات — إضافة لتطبيق من سيربح الكيمياء */
+(function(){
+  var ESSA=(typeof ESS!=="undefined"&&ESS)?ESS:[];
+  var FIGS=(typeof BOOKFIG!=="undefined"&&BOOKFIG)?BOOKFIG:[];
+  var IMS=(typeof IMGS!=="undefined"&&IMGS)?IMGS:{};
+  FLAGWHY.essay="إجابة نموذجية من إعداد Instinct على أساس كتاب الوزارة، مفيش مفتاح رسمي مطبوع للأسئلة المقالية";
+  FLAGWHY.fig="السؤال من كتاب الوزارة مع رسمته الأصلية، والإجابة من حل Instinct";
+  if(FIGS.length){
+    FIGS.forEach(function(q){q.bk=1;BANK.push(q)});
+    TYPES.push(["fig","أسئلة فيها رسومات",function(q){return q.img!=null}]);
+    SOURCES.push(["bookfig","أسئلة كتاب الوزارة بالرسومات",function(q){return q.bk==1}]);
+  }
+  var st=document.createElement("style");
+  st.textContent=".fig{display:block;max-width:100%;margin:10px auto;border:1px solid #cdd;border-radius:8px;background:#fff;padding:6px}"+
+    ".essbox{margin-top:26px;border-top:2px dashed #5a1578;padding-top:14px}"+
+    ".essbox h2{margin:.2em 0}"+
+    ".ans{background:#eef7ee;border:2px solid #2a7a2a;border-radius:10px;padding:10px 14px;margin:10px 0;white-space:pre-wrap;font-size:18px}"+
+    ".esscard{background:#fff;border-radius:10px;padding:10px 14px;margin:10px 0;border:1px solid #cdd}"+
+    ".kind{display:inline-block;background:#5a1578;color:#fff;border-radius:20px;padding:2px 14px;font-size:15px;margin:0 0 8px}";
+  document.head.appendChild(st);
+  var _show=show;
+  show=function(){
+    _show();
+    var q=S.qs&&S.qs[S.i];
+    if(q&&q.img!=null&&IMS[q.img]&&!document.querySelector("#app .fig")){
+      var stem=document.querySelector("#app .stem");
+      if(stem){var im=document.createElement("img");im.className="fig";im.alt="رسم السؤال";im.src=IMS[q.img];stem.parentNode.insertBefore(im,stem.nextSibling)}
+    }
+  };
+  var E={ch:0,k:"all",fl:0,qs:null,i:0,sh:false};
+  var KINDS=[["all","كل الأنواع"],["علل","علل"],["ماذا يحدث","ماذا يحدث عند"],["قارن","قارن / طابق"],["فسر","فسر واشرح"],["اكتب","اكتب المعادلات"],["صنف","صنف"],["مسألة","مسائل"]];
+  var CHL=[[0,"كل الأبواب"],[1,"الباب الأول: العناصر الانتقالية"],[2,"الباب الثاني: التحليل الكيميائي"],[3,"الباب الثالث: الاتزان الكيميائي"],[4,"الباب الرابع: الكيمياء الكهربية"],[5,"الباب الخامس: الكيمياء العضوية"]];
+  function ePool(){return ESSA.filter(function(x){return (E.ch==0||x.ch==E.ch)&&(E.k=="all"||x.kind==E.k)&&(!E.fl||x.flag)})}
+  function essayHome(){
+    var n=ePool().length;
+    var h='<h1>الأسئلة المقالية</h1><p>'+ar(ESSA.length)+' سؤال مقالي بإجابة نموذجية لكل سؤال، من «التقويم» اللي في آخر كل باب في كتاب الوزارة.</p>'+
+      '<label>الباب'+sel("ech",CHL,E.ch)+'</label><label>نوع السؤال'+sel("ek",KINDS,E.k)+'</label>'+
+      '<label>المراجعة'+sel("ef",[[0,"كل الأسئلة"],[1,"⚠️ المعلمة للمراجعة فقط"]],E.fl)+'</label>'+
+      (n?'<p>المتاح: '+ar(n)+' سؤال</p>':'<p class="warn">مفيش أسئلة بالاختيارات دي.</p>')+
+      '<button class="btn" id="ego"'+(n?'':' disabled')+'>ابدأ</button><button class="btn sec" id="ehm">رجوع</button>'+
+      '<div class="note">الإجابات النموذجية من إعداد Instinct على أساس الكتاب، مش من مفتاح رسمي مطبوع. أي سؤال عليه ⚠️ راجعه مع المدرس.</div>';
+    document.getElementById("app").innerHTML=h;window.scrollTo(0,0);
+    ["ech","ek","ef"].forEach(function(k){document.getElementById(k).onchange=function(e){
+      if(k=="ech")E.ch=Number(e.target.value);else if(k=="ef")E.fl=Number(e.target.value);else E.k=e.target.value;
+      essayHome()}});
+    document.getElementById("ego").onclick=function(){E.qs=shuffle(ePool());E.i=0;E.sh=false;essayCard()};
+    document.getElementById("ehm").onclick=home;
+  }
+  function essayCard(){
+    if(E.i>=E.qs.length)return essayDone();
+    var q=E.qs[E.i];
+    var h='<p class="src">سؤال '+ar(E.i+1)+' من '+ar(E.qs.length)+' | '+(["","الباب الأول","الباب الثاني","الباب الثالث","الباب الرابع","الباب الخامس"][q.ch])+' | '+esc(q.src)+'</p>'+
+      (q.flag?'<div class="flag">⚠️ راجعها مع المدرس: '+FLAGWHY.essay+'</div>':'')+
+      '<div class="bar"><div style="width:'+(E.i/E.qs.length*100)+'%"></div></div>'+
+      '<div class="esscard"><span class="kind">'+esc(q.kind)+'</span><p class="stem">'+rich(q.stem)+'</p></div>';
+    if(q.img!=null&&IMS[q.img])h+='<img class="fig" src="'+IMS[q.img]+'" alt="رسم السؤال">';
+    if(E.sh)h+='<div class="ans"><b>الإجابة النموذجية:</b>\n'+rich(q.ans)+'</div><button class="btn" id="enx">'+(E.i+1>=E.qs.length?"خلصت":"السؤال اللي بعده")+'</button>';
+    else h+='<button class="btn" id="esh">اعرض الإجابة النموذجية</button>';
+    h+='<button class="btn sec" id="ebk">رجوع للقائمة</button>';
+    document.getElementById("app").innerHTML=h;window.scrollTo(0,0);
+    if(E.sh)document.getElementById("enx").onclick=function(){E.i++;E.sh=false;essayCard()};
+    else document.getElementById("esh").onclick=function(){E.sh=true;essayCard()};
+    document.getElementById("ebk").onclick=essayHome;
+  }
+  function essayDone(){
+    document.getElementById("app").innerHTML='<h1>خلصت الأسئلة المقالية</h1><p>راجعت '+ar(E.qs.length)+' سؤال. تقدر ترجع تختار باب تاني.</p><button class="btn" id="ed">رجوع للقائمة</button>';
+    document.getElementById("ed").onclick=essayHome;
+  }
+  var _home=home;
+  home=function(){
+    _home();
+    var app=document.getElementById("app");
+    var box=document.createElement("div");box.className="essbox";
+    box.innerHTML='<h2>الأسئلة المقالية</h2><p>'+ar(ESSA.length)+' سؤال مقالي (علل، ماذا يحدث، قارن، اكتب المعادلات) بإجابة نموذجية لكل سؤال، باب باب.</p><button class="btn" id="eopen">افتح الأسئلة المقالية</button>';
+    app.appendChild(box);
+    document.getElementById("eopen").onclick=essayHome;
+  };
+  home();
+})();
