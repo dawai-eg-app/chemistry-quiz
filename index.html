@@ -29,7 +29,7 @@ button{font:inherit;cursor:pointer}.btn{background:#5a1578;color:#fff;border:0;b
 <script src="q11.js"></script>
 <script src="q12.js"></script>
 <script src="img3b.js"></script>
-<script src="q13.js"></script>
+<script src="q13.js"></script><script src="q14.js"></script><script src="ess6.js"></script>
 <script>
 var AR="٠١٢٣٤٥٦٧٨٩",LET=["أ","ب","ج","د"];
 function ar(n){return String(n).replace(/[0-9]/g,function(c){return AR[c]})}
@@ -40,7 +40,8 @@ var SOURCES=[["all","كل المصادر",function(q){return true}],["past","ا�
 SOURCES.push(["sample","نماذج الوزارة الاسترشادية (كلها)",isSample]);
 ["٢٠٢٥","٢٠٢٦"].forEach(function(y){SOURCES.push(["sample"+y,"نموذج الوزارة "+y,function(q){return isSample(q)&&q.src.indexOf(y)>=0}])});
 SOURCES.push(["ext","امتحانات من كتب خارجية",function(q){return q.src.indexOf("كتاب")==0}]);
-SOURCES.push(["own","تدريب من إعداد نور",function(q){return !isPast(q)&&!isSample(q)&&q.src.indexOf("كتاب")!=0}]);
+SOURCES.push(["own","تدريب من إعداد نور",function(q){return !isPast(q)&&!isSample(q)&&q.src.indexOf("كتاب")!=0&&q.src.indexOf("Rage3")<0}]);
+SOURCES.push(["sheet","ملزمة قوانين مسائل (Rage3)",function(q){return q.src.indexOf("Rage3")>=0}]);
 var CHAPS=[[0,"كل الأبواب"],[1,"الباب الأول: العناصر الانتقالية"],[2,"الباب الثاني: التحليل الكيميائي"],[3,"الباب الثالث: الاتزان الكيميائي"],[4,"الباب الرابع: الكيمياء الكهربية"],[5,"الباب الخامس: الكيمياء العضوية"]];
 var COUNTS=[10,20,30,999];
 var KEYOK=[1163,1164,1165,1166,1167,1168,1169,1170,1171,1172,1173,1174,1175,1176,1177,1178,1179,1180,1181,1182,1183,1184,1185,1186,1187,1188,1191,1192,1193,1194,1195,1196,1197,1198,1199,1200,1201,1202,1203,1204,1205,1206,1207,1208,1209,1210,1211,1212,1213,1214,1215,1216,1218,1219,1221,1224,1225,1226,1228,1229,1230,1233,1234,1235,1236,1237,1238,1239,1240,1241,1245,1246,1249,1250,1251,1252,1253,1255,1260,1261,1262,1263,1264,1265];var DISP=[4,3272,3341,3379,3396,3757,3763,3775,3848,3916,3955,3957,4016,4017,4020,4021,4027,4029];BANK.forEach(function(q){var f=null;if(q.src=="كتاب مندليف"||q.src=="كتاب الوافي")f="nokey";else if(q.src=="كتاب التفوق"){if(q.id<1600&&KEYOK.indexOf(q.id)<0)f="solved"}else if(!isPast(q)&&!isSample(q)||isPast(q)||isSample(q))f="solved";if(DISP.indexOf(q.id)>=0)f="disputed";if(f)q.flag=f});
