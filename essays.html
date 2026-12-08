@@ -18,9 +18,12 @@ button{font:inherit;cursor:pointer}.btn{background:#5a1578;color:#fff;border:0;b
 .fig{display:block;max-width:100%;margin:10px auto;border:1px solid #cdd;border-radius:8px;background:#fff;padding:6px}
 .warn{color:#b33;font-weight:700}
 a.home{display:inline-block;margin-bottom:8px;color:#5a1578;font-weight:700}
+.part{display:inline-block;background:#5a1578;color:#fff;border-radius:20px;padding:3px 14px;font-size:15px;margin-bottom:6px}
 </style></head><body><main id="app"></main>
 <script src="ess1.js"></script>
 <script src="img1.js"></script>
+<script src="ess2.js"></script>
+<script src="img2.js"></script>
 <script>
 var AR="٠١٢٣٤٥٦٧٨٩";
 function ar(n){return String(n).replace(/[0-9]/g,function(c){return AR[c]})}
@@ -35,8 +38,8 @@ function pool(){return ESS.filter(function(x){return (E.ch==0||x.ch==E.ch)&&(E.k
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
 function home(){
   var n=pool().length;
-  var h='<a class="home" href="./index.html">← رجوع لتطبيق الكويز</a><h1>الأسئلة المقالية</h1>'+
-    '<p>'+ar(ESS.length)+' سؤال مقالي بإجابة نموذجية، من «التقويم» اللي في آخر كل باب في كتاب الوزارة.</p>'+
+  var h='<a class="home" href="./index.html">← رجوع لتطبيق الكويز</a><div class="part">جزء من تطبيق «من سيربح الكيمياء»</div><h1>الأسئلة المقالية</h1>'+
+    '<p>'+ar(ESS.length)+' سؤال مقالي بإجابة نموذجية، من «التقويم» اللي في آخر كل باب في كتاب الوزارة. الباب الأول والتاني جاهزين، والباقي جاي.</p>'+
     '<label>الباب'+sel("ech",CHL,E.ch)+'</label><label>نوع السؤال'+sel("ek",KINDS,E.k)+'</label>'+
     '<label>المراجعة'+sel("ef",[[0,"كل الأسئلة"],[1,"⚠️ المعلمة للمراجعة فقط"]],E.fl)+'</label>'+
     (n?'<p>المتاح: '+ar(n)+' سؤال</p>':'<p class="warn">مفيش أسئلة بالاختيارات دي.</p>')+
