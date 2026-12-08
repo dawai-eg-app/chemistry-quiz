@@ -3,8 +3,8 @@
   var ESSA=(typeof ESS!=="undefined"&&ESS)?ESS:[];
   var FIGS=(typeof BOOKFIG!=="undefined"&&BOOKFIG)?BOOKFIG:[];
   var IMS=(typeof IMGS!=="undefined"&&IMGS)?IMGS:{};
-  FLAGWHY.essay="إجابة نموذجية من إعداد Instinct على أساس كتاب الوزارة، مفيش مفتاح رسمي مطبوع للأسئلة المقالية";
-  FLAGWHY.fig="السؤال من كتاب الوزارة مع رسمته الأصلية، والإجابة من حل Instinct";
+  FLAGWHY.essay="إجابة نموذجية من إعداد نور على أساس كتاب الوزارة، مفيش مفتاح رسمي مطبوع للأسئلة المقالية";
+  FLAGWHY.fig="السؤال من كتاب الوزارة مع رسمته الأصلية، والإجابة من حل نور";
   if(FIGS.length){
     FIGS.forEach(function(q){q.bk=1;BANK.push(q)});
     TYPES.push(["fig","أسئلة فيها رسومات",function(q){return q.img!=null}]);
@@ -38,7 +38,7 @@
       '<label>المراجعة'+sel("ef",[[0,"كل الأسئلة"],[1,"⚠️ المعلمة للمراجعة فقط"]],E.fl)+'</label>'+
       (n?'<p>المتاح: '+ar(n)+' سؤال</p>':'<p class="warn">مفيش أسئلة بالاختيارات دي.</p>')+
       '<button class="btn" id="ego"'+(n?'':' disabled')+'>ابدأ</button><button class="btn sec" id="ehm">رجوع</button>'+
-      '<div class="note">الإجابات النموذجية من إعداد Instinct على أساس الكتاب، مش من مفتاح رسمي مطبوع. أي سؤال عليه ⚠️ راجعه مع المدرس.</div>';
+      '<div class="note">الإجابات النموذجية من إعداد نور على أساس الكتاب، مش من مفتاح رسمي مطبوع. أي سؤال عليه ⚠️ راجعه مع المدرس.</div>';
     document.getElementById("app").innerHTML=h;window.scrollTo(0,0);
     ["ech","ek","ef"].forEach(function(k){document.getElementById(k).onchange=function(e){
       if(k=="ech")E.ch=Number(e.target.value);else if(k=="ef")E.fl=Number(e.target.value);else E.k=e.target.value;
