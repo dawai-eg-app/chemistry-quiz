@@ -26,6 +26,7 @@ a.home{display:inline-block;margin-bottom:8px;color:#5a1578;font-weight:700}
 <script src="img2.js"></script>
 <script src="ess3.js"></script>
 <script src="img3.js"></script>
+<script src="ess4.js"></script>
 <script>
 var AR="٠١٢٣٤٥٦٧٨٩";
 function ar(n){return String(n).replace(/[0-9]/g,function(c){return AR[c]})}
@@ -41,7 +42,7 @@ function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(M
 function home(){
   var n=pool().length;
   var h='<a class="home" href="./index.html">← رجوع لتطبيق الكويز</a><div class="part">جزء من تطبيق «من سيربح الكيمياء»</div><h1>الأسئلة المقالية</h1>'+
-    '<p>'+ar(ESS.length)+' سؤال مقالي بإجابة نموذجية، من «التقويم» اللي في آخر كل باب في كتاب الوزارة. الأبواب الأول والتاني والتالت جاهزين، والباقي جاي.</p>'+
+    '<p>'+ar(ESS.length)+' سؤال مقالي بإجابة نموذجية، من «التقويم» اللي في آخر كل باب في كتاب الوزارة. الأبواب الأول والتاني والتالت والرابع جاهزين، والخامس جاي.</p>'+
     '<label>الباب'+sel("ech",CHL,E.ch)+'</label><label>نوع السؤال'+sel("ek",KINDS,E.k)+'</label>'+
     '<label>المراجعة'+sel("ef",[[0,"كل الأسئلة"],[1,"⚠️ المعلمة للمراجعة فقط"]],E.fl)+'</label>'+
     (n?'<p>المتاح: '+ar(n)+' سؤال</p>':'<p class="warn">مفيش أسئلة بالاختيارات دي.</p>')+
