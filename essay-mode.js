@@ -23,7 +23,7 @@
   }
   var st=document.createElement("style");
   st.textContent=".fig{display:block;max-width:100%;margin:10px auto;border:1px solid #cdd;border-radius:8px;background:#fff;padding:6px}"+
-    ".essbox{margin-top:26px;border-top:2px dashed #5a1578;padding-top:14px}"+
+    ".essbox{margin:6px 0 18px;border-bottom:2px dashed #5a1578;padding-bottom:14px}"+
     ".essbox h2{margin:.2em 0}"+
     ".ans{background:#eef7ee;border:2px solid #2a7a2a;border-radius:10px;padding:10px 14px;margin:10px 0;white-space:pre-wrap;font-size:18px}"+
     ".esscard{background:#fff;border-radius:10px;padding:10px 14px;margin:10px 0;border:1px solid #cdd}"+
@@ -83,7 +83,8 @@
     var app=document.getElementById("app");
     var box=document.createElement("div");box.className="essbox";
     box.innerHTML='<h2>الأسئلة المقالية</h2><p id="ecnt">'+ar(ESSA().length)+' سؤال مقالي (علل، ماذا يحدث، قارن، اكتب المعادلات) بإجابة نموذجية لكل سؤال، باب باب.</p><button class="btn" id="eopen">افتح الأسئلة المقالية</button>';
-    app.appendChild(box);
+    var anchor=app.querySelector("label");
+    if(anchor)app.insertBefore(box,anchor);else app.insertBefore(box,app.firstChild);
     document.getElementById("eopen").onclick=function(){var b=document.getElementById("eopen");b.textContent="بجيب الأسئلة…";b.disabled=true;loadEssays(function(){essayHome()})};
     loadEssays(function(){var c=document.getElementById("ecnt");if(c)c.textContent=ar(ESSA().length)+" سؤال مقالي (علل، ماذا يحدث، قارن، اكتب المعادلات) بإجابة نموذجية لكل سؤال، باب باب."});
   };
