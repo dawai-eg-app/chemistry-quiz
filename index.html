@@ -34,10 +34,10 @@ button{font:inherit;cursor:pointer}.btn{background:#5a1578;color:#fff;border:0;b
 var AR="٠١٢٣٤٥٦٧٨٩",LET=["أ","ب","ج","د"];
 function ar(n){return String(n).replace(/[0-9]/g,function(c){return AR[c]})}
 function isPast(q){return q.src.indexOf("دور")==0}function isSample(q){return q.src.indexOf("استرشادي")==0}
-var TYPES=[["all","كل الأنواع (متنوع)",function(q){return true}],["past","أسئلة السنين الفاتتة",function(q){return q.type=="past"}],["sample","نماذج الوزارة الاسترشادية",function(q){return q.type=="sample"}],["calc","مسائل حسابية",function(q){return q.calc||q.type=="calc"}],["illa","علل: اختار السبب الصح",function(q){return q.type=="illa"}],["eq","أكمل المعادلة",function(q){return q.type=="eq"}],["tf","صح وغلط",function(q){return q.kind=="tf"}],["practice","تدريب على الشرح",function(q){return q.type=="practice"}]];
+var TYPES=[["all","كل الأنواع (متنوع)",function(q){return true}],["past","أسئلة السنين الفاتتة",function(q){return q.type=="past"}],["sample","نماذج الوزارة ٢٠٢٥ و٢٠٢٦",function(q){return q.type=="sample"}],["calc","مسائل حسابية",function(q){return q.calc||q.type=="calc"}],["illa","علل: اختار السبب الصح",function(q){return q.type=="illa"}],["eq","أكمل المعادلة",function(q){return q.type=="eq"}],["tf","صح وغلط",function(q){return q.kind=="tf"}],["practice","تدريب على الشرح",function(q){return q.type=="practice"}]];
 var SOURCES=[["all","كل المصادر",function(q){return true}],["past","امتحانات السنين الفاتتة (كلها)",isPast]];
 ["٢٠٢٢","٢٠٢٣","٢٠٢٤","٢٠٢٥","٢٠٢٦"].forEach(function(y){SOURCES.push(["past"+y,"امتحان "+y,function(q){return isPast(q)&&q.src.indexOf(y)>=0}])});
-SOURCES.push(["sample","نماذج الوزارة الاسترشادية (كلها)",isSample]);
+SOURCES.push(["sample","نماذج الوزارة ٢٠٢٥ و٢٠٢٦",isSample]);
 ["٢٠٢٥","٢٠٢٦"].forEach(function(y){SOURCES.push(["sample"+y,"نموذج الوزارة "+y,function(q){return isSample(q)&&q.src.indexOf(y)>=0}])});
 SOURCES.push(["ext","امتحانات من كتب خارجية",function(q){return q.src.indexOf("كتاب")==0}]);
 SOURCES.push(["own","تدريب من إعداد نور",function(q){return !isPast(q)&&!isSample(q)&&q.src.indexOf("كتاب")!=0&&q.src.indexOf("Rage3")<0}]);
@@ -64,7 +64,7 @@ function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function rich(s){return esc(s)}
 function sel(id,list,val){return '<select id="'+id+'">'+list.map(function(x){return '<option value="'+x[0]+'"'+(x[0]==val?' selected':'')+'>'+x[1]+'</option>'}).join("")+'</select>'}
 function selc(id,list,val){var t=find(TYPES,S.t)[2],s=find(SOURCES,S.s)[2];return '<select id="'+id+'">'+list.map(function(x){var c=BANK.filter(function(q){return (S.ch==0||q.ch==S.ch)&&(id=="t"?x[2](q)&&s(q):t(q)&&x[2](q))}).length;return '<option value="'+x[0]+'"'+(x[0]==val?' selected':'')+'>'+x[1]+' ('+ar(c)+')'+'</option>'}).join("")+'</select>'}
-var NOTE='<div class="note">نص أسئلة السنين والنماذج الاسترشادية من موقع thanawiya-archive.com، والإجابات والشرح من حل نور مش المفتاح الرسمي للوزارة. لو فيه إجابة شكيت فيها راجع الكتاب. أي سؤال عليه علامة ⚠️ محتاج يتراجع مع المدرس، وتقدر تجيبهم كلهم من اختيار "المعلمة للمراجعة فقط".</div>';
+var NOTE='<div class="note">نص أسئلة السنين والنماذج الاسترشادية من موقع thanawiya-archive.com، والإجابات والشرح من حل نور مش المفتاح الرسمي للوزارة. لو فيه إجابة شكيت فيها راجع الكتاب. أي سؤال عليه علامة ⚠️ محتاج يتراجع مع المدرس، وتقدر تجيبهم كلهم من اختيار "المعلمة للمراجعة فقط". نماذج الوزارة ٢٠٢٧ لسه ما نزلتش على المصدر اللي بناخد منه، وأول ما تنزل هتتضاف.</div>';
 function home(){S.qs=null;var av=pool().length;
  var h='<h1>من سيربح الكيمياء</h1><p>'+ar(BANK.length)+' سؤال. كيمياء الثالث الثانوي، كل الأبواب. اختار وابدأ. أي إجابة غلط هتشوف تصويبها وسببها.</p>'+
  '<label>الباب'+sel("ch",CHAPS,S.ch)+'</label><label>نوع الأسئلة'+selc("t",TYPES,S.t)+'</label><label>مصدر الأسئلة'+selc("s",SOURCES,S.s)+'</label><label>مراجعة الإجابات'+sel("r",REVS,S.r)+'</label><label>عدد الأسئلة'+sel("n",COUNTS.map(function(c){return [c,c==999?"كلها":ar(c)]}),S.n)+'</label>'+
