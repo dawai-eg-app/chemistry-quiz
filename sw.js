@@ -2,7 +2,7 @@
    على نفس الـorigin مع تطبيقات تانية (الأحياء، الفيزياء، دوائي، المصحف، الشيت الذكي).
    التخزين بقى ملف ملف بدل addAll عشان ملف واحد ناقص ما يوقفش تحديث العامل كله. */
 var P="sayarbah-";
-var C=P+"v43-offline";
+var C=P+"v44-offline";
 var F=["./","./index.html","./manifest.webmanifest","./icon-v2-192.png","./icon-v2-512.png","./essay-mode.js","./essays.html","./essm.js","./ess1.js","./ess1b.js","./ess2.js","./ess3.js","./ess4.js","./ess5.js","./img7.js","./img1.js","./q1.js","./q2.js","./q3.js","./q4.js","./q5.js","./q6.js","./q7.js","./q8.js","./q9.js","./q10.js","./q11.js","./q12.js","./q13.js","./q14.js","./q15.js","./q16.js","./q17.js","./q18.js","./q19.js","./q20.js","./q21.js","./q22.js","./q23.js","./img6.js","./ess6.js","./img3b.js"];
 self.addEventListener("install",function(e){
   e.waitUntil(caches.open(C).then(function(c){
