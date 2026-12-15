@@ -1,6 +1,6 @@
 /* وضع الأسئلة المقالية والرسومات — إضافة لتطبيق من سيربح الكيمياء */
 (function(){
-  var ESS_FILES=["ess2.js","img2.js","ess3.js","img3.js","ess4.js","img5.js","img5b.js","img5c.js","ess5.js","essm.js"];
+  var ESS_FILES=["ess1b.js","ess2.js","img2.js","ess3.js","img3.js","ess4.js","img5.js","img5b.js","img5c.js","ess5.js","ess6.js","essm.js"];
   var essLoaded={};
   function ESSA(){return (typeof ESS!=="undefined"&&ESS)?ESS:[]}
   function IMSS(){return (typeof IMGS!=="undefined"&&IMGS)?IMGS:{}}
